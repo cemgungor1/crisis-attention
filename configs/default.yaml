@@ -6,6 +6,10 @@ date_range:
 providers:
   reliefweb:
     enabled: true
+    # Optional. Defaults to https://api.reliefweb.int/v2.
+    api_base_url: "https://api.reliefweb.int/v2"
+    # Optional alternative to RELIEFWEB_APP_NAME in .env.
+    app_name: null
   emdat:
     enabled: false
 filters:

@@ -9,6 +9,10 @@ import typer
 from dotenv import load_dotenv
 
 from crisis_attention.config import PipelineConfig, load_config
+from crisis_attention.reliefweb import (
+    fetch_reliefweb_disasters,
+    load_cached_reliefweb_disasters,
+)
 
 app = typer.Typer(help="Crisis attention event pipeline.")
 
@@ -54,6 +58,67 @@ def config_summary(
         typer.echo(json.dumps(summary, indent=2))
     else:
         typer.echo(render_summary(summary))
+
+
+@app.command("reliefweb-fetch")
+def reliefweb_fetch(
+    config: Annotated[
+        Path,
+        typer.Option(
+            "--config",
+            "-c",
+            help="Path to a pipeline YAML config.",
+        ),
+    ] = DEFAULT_CONFIG,
+    output: Annotated[
+        Path,
+        typer.Option(
+            "--output",
+            "-o",
+            help="Raw ReliefWeb JSON snapshot path.",
+        ),
+    ] = Path("data/raw/reliefweb_disasters.json"),
+    force: Annotated[
+        bool,
+        typer.Option("--force", help="Overwrite an existing raw snapshot."),
+    ] = False,
+    offline: Annotated[
+        bool,
+        typer.Option("--offline", help="Reuse an existing raw snapshot without API access."),
+    ] = False,
+    env_file: Annotated[
+        Path | None,
+        typer.Option(
+            "--env-file",
+            help="Optional .env file to load before fetching.",
+        ),
+    ] = None,
+) -> None:
+    """Fetch ReliefWeb disaster metadata and preserve the raw provider response."""
+    if env_file is not None:
+        load_dotenv(env_file)
+    else:
+        load_dotenv()
+
+    pipeline_config = load_config(config)
+    try:
+        if offline:
+            result = load_cached_reliefweb_disasters(output)
+            typer.echo(
+                f"Loaded {result.record_count} cached ReliefWeb disaster records from {result.output_path}"
+            )
+            return
+        result = fetch_reliefweb_disasters(
+            pipeline_config,
+            output,
+            force=force,
+        )
+    except (FileExistsError, FileNotFoundError, RuntimeError) as error:
+        typer.echo(str(error))
+        raise typer.Exit(code=1) from error
+    typer.echo(
+        f"Fetched {result.record_count} ReliefWeb disaster records to {result.output_path}"
+    )
 
 
 def build_summary(config: PipelineConfig) -> dict[str, Any]:

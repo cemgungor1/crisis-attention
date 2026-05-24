@@ -16,6 +16,8 @@ class DateRange:
 @dataclass(frozen=True)
 class ProviderConfig:
     enabled: bool
+    api_base_url: str | None = None
+    app_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -40,7 +42,11 @@ def load_config(path: str | Path) -> PipelineConfig:
     return PipelineConfig(
         date_range=DateRange(**raw["date_range"]),
         providers={
-            name: ProviderConfig(enabled=bool(settings.get("enabled", False)))
+            name: ProviderConfig(
+                enabled=bool(settings.get("enabled", False)),
+                api_base_url=settings.get("api_base_url"),
+                app_name=settings.get("app_name"),
+            )
             for name, settings in raw.get("providers", {}).items()
         },
         filters=_load_filters(raw.get("filters", {})),

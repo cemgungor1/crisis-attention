@@ -1,0 +1,110 @@
+{
+  "href": "https://api.reliefweb.int/v2/disasters?appname=test-app&profile=full&limit=2",
+  "time": 12,
+  "links": {
+    "self": {
+      "href": "https://api.reliefweb.int/v2/disasters?appname=test-app&profile=full&limit=2"
+    },
+    "next": {
+      "href": "https://api.reliefweb.int/v2/disasters?appname=test-app&profile=full&limit=2&offset=2"
+    }
+  },
+  "totalCount": 48,
+  "count": 2,
+  "data": [
+    {
+      "id": "52921",
+      "score": 1,
+      "href": "https://api.reliefweb.int/v2/disasters/52921",
+      "fields": {
+        "id": 52921,
+        "name": "Afghanistan: Earthquake - Oct 2023",
+        "description": "A destructive earthquake affected western Afghanistan in October 2023.",
+        "featured": false,
+        "current": true,
+        "glide": "EQ-2023-000184-AFG",
+        "date": {
+          "created": "2023-10-08T00:00:00+00:00",
+          "changed": "2024-01-15T12:34:56+00:00",
+          "event": "2023-10-07T00:00:00+00:00"
+        },
+        "country": [
+          {
+            "id": 13,
+            "name": "Afghanistan",
+            "shortname": "Afghanistan",
+            "iso3": "AFG",
+            "primary": true
+          }
+        ],
+        "primary_country": {
+          "id": 13,
+          "name": "Afghanistan",
+          "shortname": "Afghanistan",
+          "iso3": "AFG"
+        },
+        "type": [
+          {
+            "id": 4624,
+            "name": "Earthquake"
+          }
+        ],
+        "primary_type": {
+          "id": 4624,
+          "name": "Earthquake"
+        },
+        "profile": {
+          "overview": "Humanitarian partners responded to earthquake impacts in affected provinces.",
+          "overview-html": "<p>Humanitarian partners responded to earthquake impacts in affected provinces.</p>"
+        }
+      }
+    },
+    {
+      "id": "52962",
+      "score": 1,
+      "href": "https://api.reliefweb.int/v2/disasters/52962",
+      "fields": {
+        "id": 52962,
+        "name": "Libya: Floods - Sep 2023",
+        "description": "Severe flooding affected northeastern Libya in September 2023.",
+        "featured": false,
+        "current": true,
+        "glide": "FL-2023-000168-LBY",
+        "date": {
+          "created": "2023-09-11T00:00:00+00:00",
+          "changed": "2024-02-02T08:00:00+00:00",
+          "event": "2023-09-10T00:00:00+00:00"
+        },
+        "country": [
+          {
+            "id": 146,
+            "name": "Libya",
+            "shortname": "Libya",
+            "iso3": "LBY",
+            "primary": true
+          }
+        ],
+        "primary_country": {
+          "id": 146,
+          "name": "Libya",
+          "shortname": "Libya",
+          "iso3": "LBY"
+        },
+        "type": [
+          {
+            "id": 4611,
+            "name": "Flood"
+          }
+        ],
+        "primary_type": {
+          "id": 4611,
+          "name": "Flood"
+        },
+        "profile": {
+          "overview": "Flooding caused major humanitarian needs around Derna and nearby areas.",
+          "overview-html": "<p>Flooding caused major humanitarian needs around Derna and nearby areas.</p>"
+        }
+      }
+    }
+  ]
+}
