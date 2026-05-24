@@ -1,0 +1,15 @@
+# Empty list filters mean no filtering.
+# Null threshold filters mean no threshold.
+date_range:
+  start: "2020-01-01"
+  end: "2025-12-31"
+providers:
+  reliefweb:
+    enabled: true
+  emdat:
+    enabled: false
+filters:
+  countries: []
+  disaster_types: []
+  min_affected: null
+  min_deaths: null

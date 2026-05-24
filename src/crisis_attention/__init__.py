@@ -1,0 +1,1 @@
+"""Crisis attention event pipeline."""
