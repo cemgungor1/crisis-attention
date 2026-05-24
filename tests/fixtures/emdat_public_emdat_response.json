@@ -1,0 +1,66 @@
+{
+  "data": {
+    "api_version": "v1",
+    "public_emdat": {
+      "total_available": 2,
+      "info": {
+        "timestamp": "2023-11-15T15:14:54Z",
+        "filters": {
+          "from": 2020,
+          "to": 2024,
+          "include_hist": true
+        },
+        "cursor": {
+          "limit": 1000,
+          "offset": 0
+        }
+      },
+      "data": [
+        {
+          "disno": "2023-0375-LBY",
+          "classif_key": "nat-met-sto-tro",
+          "type": "Storm",
+          "subtype": "Tropical cyclone",
+          "iso": "LBY",
+          "country": "Libya",
+          "region": "Africa",
+          "subregion": "Northern Africa",
+          "start_year": 2023,
+          "start_month": 9,
+          "start_day": 10,
+          "end_year": 2023,
+          "end_month": 9,
+          "end_day": 11,
+          "total_deaths": 4352,
+          "total_affected": 50000,
+          "total_dam": 1500000,
+          "total_dam_adj": 1500000,
+          "entry_date": "2023-09-18",
+          "last_update": "2024-02-02"
+        },
+        {
+          "disno": "2023-0489-AFG",
+          "classif_key": "nat-geo-ear-gro",
+          "type": "Earthquake",
+          "subtype": "Ground movement",
+          "iso": "AFG",
+          "country": "Afghanistan",
+          "region": "Asia",
+          "subregion": "Southern Asia",
+          "start_year": 2023,
+          "start_month": 10,
+          "start_day": 7,
+          "end_year": 2023,
+          "end_month": 10,
+          "end_day": 15,
+          "total_deaths": 1480,
+          "total_affected": 275000,
+          "total_dam": null,
+          "total_dam_adj": null,
+          "entry_date": "2023-10-09",
+          "last_update": "2024-01-15"
+        }
+      ]
+    }
+  }
+}

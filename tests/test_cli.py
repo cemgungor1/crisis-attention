@@ -35,8 +35,7 @@ filters:
         ["config-summary", "--config", str(config_path)],
         env={
             "RELIEFWEB_APP_NAME": "",
-            "EMDAT_USERNAME": "",
-            "EMDAT_PASSWORD": "",
+            "EMDAT_API_KEY": "",
         },
     )
 
@@ -48,7 +47,7 @@ filters:
     assert "Minimum affected: no threshold" in result.output
     assert "Minimum deaths: 10" in result.output
     assert "ReliefWeb app name is not set" in result.output
-    assert "EM-DAT credentials are not set" in result.output
+    assert "EM-DAT API key is not set" in result.output
 
 
 def test_config_summary_can_emit_machine_readable_json(tmp_path: Path) -> None:

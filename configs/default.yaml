@@ -12,6 +12,12 @@ providers:
     app_name: null
   emdat:
     enabled: false
+    # Optional. Defaults to https://api.emdat.be/v1.
+    api_base_url: "https://api.emdat.be/v1"
+    # Optional alternative to EMDAT_API_KEY in .env.
+    api_key: null
+    # GraphQL query template. Supports {start_year} and {end_year}.
+    query_file: "configs/emdat_public_query.graphql"
 filters:
   countries: []
   disaster_types: []

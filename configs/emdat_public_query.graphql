@@ -1,0 +1,40 @@
+query publicEmdat {
+  api_version
+  public_emdat(
+    cursor: {limit: 1000, offset: 0}
+    filters: {
+      from: {{start_year}}
+      to: {{end_year}}
+      include_hist: true
+    }
+  ) {
+    total_available
+    info {
+      timestamp
+      filters
+      cursor
+    }
+    data {
+      disno
+      classif_key
+      type
+      subtype
+      iso
+      country
+      region
+      subregion
+      start_year
+      start_month
+      start_day
+      end_year
+      end_month
+      end_day
+      total_deaths
+      total_affected
+      total_dam
+      total_dam_adj
+      entry_date
+      last_update
+    }
+  }
+}
