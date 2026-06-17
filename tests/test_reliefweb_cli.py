@@ -259,7 +259,10 @@ filters:
             "--output",
             str(output_path),
         ],
-        env={"RELIEFWEB_APP_NAME": ""},
+        # Pin the base-URL env var empty so a developer's local .env
+        # (RELIEFWEB_API_BASE_URL is set in .env.example) cannot override the
+        # config value this test asserts on.
+        env={"RELIEFWEB_APP_NAME": "", "RELIEFWEB_API_BASE_URL": ""},
     )
 
     assert result.exit_code == 0

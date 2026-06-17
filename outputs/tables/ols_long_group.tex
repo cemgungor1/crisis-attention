@@ -1,0 +1,35 @@
+\begin{center}
+\begin{tabular}{lclc}
+\toprule
+\textbf{Dep. Variable:}      & half\_life\_best & \textbf{  R-squared:         } &     0.416   \\
+\textbf{Model:}              &       OLS        & \textbf{  Adj. R-squared:    } &     0.348   \\
+\textbf{Method:}             &  Least Squares   & \textbf{  F-statistic:       } &     6.162   \\
+\textbf{Date:}               & Wed, 17 Jun 2026 & \textbf{  Prob (F-statistic):} &  0.00263    \\
+\textbf{Time:}               &     15:46:13     & \textbf{  Log-Likelihood:    } &   -110.44   \\
+\textbf{No. Observations:}   &          30      & \textbf{  AIC:               } &     228.9   \\
+\textbf{Df Residuals:}       &          26      & \textbf{  BIC:               } &     234.5   \\
+\textbf{Df Model:}           &           3      & \textbf{                     } &             \\
+\textbf{Covariance Type:}    &    nonrobust     & \textbf{                     } &             \\
+\bottomrule
+\end{tabular}
+\begin{tabular}{lcccccc}
+                             & \textbf{coef} & \textbf{std err} & \textbf{t} & \textbf{P$> |$t$|$} & \textbf{[0.025} & \textbf{0.975]}  \\
+\midrule
+\textbf{Intercept}           &      90.7609  &       30.484     &     2.977  &         0.006        &       28.100    &      153.422     \\
+\textbf{C(type)[T.disaster]} &     -12.3376  &        3.793     &    -3.253  &         0.003        &      -20.133    &       -4.542     \\
+\textbf{C(group)[T.western]} &      -2.7994  &        3.767     &    -0.743  &         0.464        &      -10.543    &        4.945     \\
+\textbf{log\_proximity}      &     -19.8275  &        8.283     &    -2.394  &         0.024        &      -36.853    &       -2.802     \\
+\bottomrule
+\end{tabular}
+\begin{tabular}{lclc}
+\textbf{Omnibus:}       &  2.932 & \textbf{  Durbin-Watson:     } &    1.570  \\
+\textbf{Prob(Omnibus):} &  0.231 & \textbf{  Jarque-Bera (JB):  } &    2.141  \\
+\textbf{Skew:}          &  0.654 & \textbf{  Prob(JB):          } &    0.343  \\
+\textbf{Kurtosis:}      &  3.012 & \textbf{  Cond. No.          } &     65.2  \\
+\bottomrule
+\end{tabular}
+%\caption{OLS Regression Results}
+\end{center}
+
+Notes: \newline
+ [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

@@ -1,0 +1,17 @@
+id,name,type,country,onset_date,deaths_approx,query
+tr_syr_quake_2023,Turkey-Syria earthquake,disaster,TR,2023-02-06,55000,"""Turkey earthquake"" OR ""Turkiye earthquake"" OR ""Kahramanmaras earthquake"" OR ""Syria earthquake"""
+morocco_quake_2023,Morocco earthquake,disaster,MA,2023-09-08,2900,"""Morocco earthquake"" OR ""Marrakech earthquake"" OR ""Marrakesh earthquake"""
+libya_floods_2023,Libya Derna floods,disaster,LY,2023-09-10,11000,"""Libya floods"" OR ""Derna flood"" OR ""Storm Daniel Libya"""
+herat_quake_2023,Afghanistan Herat earthquake,disaster,AF,2023-10-07,1500,"""Herat earthquake"" OR ""Afghanistan earthquake"""
+sulawesi_2018,Sulawesi earthquake tsunami,disaster,ID,2018-09-28,4300,"""Sulawesi earthquake"" OR ""Palu tsunami"" OR ""Indonesia tsunami"""
+haiti_quake_2021,Haiti earthquake 2021,disaster,HT,2021-08-14,2200,"""Haiti earthquake"""
+idai_2019,Cyclone Idai,disaster,MZ,2019-03-14,1300,"""Cyclone Idai"" OR ""Mozambique cyclone"""
+pakistan_floods_2022,Pakistan floods 2022,disaster,PK,2022-08-25,1700,"""Pakistan floods"" OR ""Pakistan flooding"""
+libya_morocco_buffer,PLACEHOLDER_REMOVE,disaster,XX,2020-01-01,0,REMOVE THIS ROW
+ukraine_2022,Russia invasion of Ukraine,conflict,UA,2022-02-24,0,"""Ukraine war"" OR ""Russia invasion Ukraine"" OR ""war in Ukraine"""
+gaza_2023,Israel-Gaza war,conflict,PS,2023-10-07,0,"""Gaza war"" OR ""Israel Gaza"" OR ""Israel Hamas war"""
+sudan_2023,Sudan civil war,conflict,SD,2023-04-15,0,"""Sudan war"" OR ""Sudan conflict"" OR ""Sudan fighting"" OR ""RSF Sudan"""
+tigray_2020,Tigray war,conflict,ET,2020-11-04,0,"""Tigray war"" OR ""Tigray conflict"" OR ""Ethiopia Tigray"""
+myanmar_coup_2021,Myanmar coup,conflict,MM,2021-02-01,0,"""Myanmar coup"" OR ""Myanmar military coup"" OR ""Myanmar protests"""
+nagorno_2020,Nagorno-Karabakh war 2020,conflict,AZ,2020-09-27,0,"""Nagorno-Karabakh"" OR ""Armenia Azerbaijan war"""
+rohingya_2017,Rohingya crisis,conflict,MM,2017-08-25,0,"""Rohingya crisis"" OR ""Rohingya refugees"" OR ""Rohingya Myanmar"""

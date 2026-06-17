@@ -7,5 +7,13 @@ __pycache__/
 *.egg-info/
 markdowns/
 once.sh
-data/
+# Raw provider snapshots, Media Cloud caches, and intermediate/processed artifacts
+# are not tracked. Hand-curated seed tables under data/manual/ ARE tracked so the
+# pipeline is reproducible from a clean checkout.
+data/raw/
+data/interim/
+data/processed/
 .DS_Store
+.idea
+# Local Claude Code settings (per-developer)
+.claude/settings.local.json

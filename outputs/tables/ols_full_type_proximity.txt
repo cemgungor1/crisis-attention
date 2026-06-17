@@ -1,0 +1,26 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         half_life_best   R-squared:                       0.326
+Model:                            OLS   Adj. R-squared:                  0.213
+Method:                 Least Squares   F-statistic:                     2.898
+Date:                Wed, 17 Jun 2026   Prob (F-statistic):             0.0940
+Time:                        15:46:13   Log-Likelihood:                -55.665
+No. Observations:                  15   AIC:                             117.3
+Df Residuals:                      12   BIC:                             119.5
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept              63.5551     46.139      1.377      0.194     -36.972     164.082
+C(type)[T.disaster]   -11.9194      5.751     -2.073      0.060     -24.450       0.611
+log_proximity         -12.8790     12.560     -1.025      0.325     -40.246      14.487
+==============================================================================
+Omnibus:                       15.015   Durbin-Watson:                   2.305
+Prob(Omnibus):                  0.001   Jarque-Bera (JB):               12.134
+Skew:                           1.597   Prob(JB):                      0.00232
+Kurtosis:                       6.035   Cond. No.                         64.6
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
