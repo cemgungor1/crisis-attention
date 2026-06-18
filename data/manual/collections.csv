@@ -1,0 +1,15 @@
+group,country,collection_id
+western,United States,34412234
+western,United Kingdom,34412476
+western,Canada,34411583
+western,Australia,34412282
+western,Germany,34412409
+western,France,34412146
+western,Netherlands,34412382
+non_western,India,34412118
+non_western,Nigeria,38376341
+non_western,Kenya,34412126
+non_western,South Africa,34412238
+non_western,Indonesia,34412392
+non_western,Brazil,34412257
+non_western,Mexico,34412427

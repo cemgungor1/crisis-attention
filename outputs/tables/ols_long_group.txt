@@ -1,0 +1,27 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         half_life_best   R-squared:                       0.416
+Model:                            OLS   Adj. R-squared:                  0.348
+Method:                 Least Squares   F-statistic:                     6.162
+Date:                Wed, 17 Jun 2026   Prob (F-statistic):            0.00263
+Time:                        15:46:13   Log-Likelihood:                -110.44
+No. Observations:                  30   AIC:                             228.9
+Df Residuals:                      26   BIC:                             234.5
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept              90.7609     30.484      2.977      0.006      28.100     153.422
+C(type)[T.disaster]   -12.3376      3.793     -3.253      0.003     -20.133      -4.542
+C(group)[T.western]    -2.7994      3.767     -0.743      0.464     -10.543       4.945
+log_proximity         -19.8275      8.283     -2.394      0.024     -36.853      -2.802
+==============================================================================
+Omnibus:                        2.932   Durbin-Watson:                   1.570
+Prob(Omnibus):                  0.231   Jarque-Bera (JB):                2.141
+Skew:                           0.654   Prob(JB):                        0.343
+Kurtosis:                       3.012   Cond. No.                         65.2
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

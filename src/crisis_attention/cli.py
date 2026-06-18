@@ -22,6 +22,9 @@ from crisis_attention.reliefweb import (
 
 app = typer.Typer(help="Crisis attention event pipeline.")
 
+# Half-life study config path (CLAUDE.md). The analysis commands read their seed
+# tables from data/manual/ and the Media Cloud token from MEDIA_CLOUD_TOKEN.
+
 DEFAULT_CONFIG = Path("configs/default.yaml")
 
 
@@ -202,6 +205,79 @@ def emdat_fetch(
     except (FileExistsError, FileNotFoundError, RuntimeError) as error:
         typer.echo(str(error))
         raise typer.Exit(code=1) from error
+
+
+@app.command("mediacloud-smoke")
+def mediacloud_smoke(
+    env_file: Annotated[
+        Path | None,
+        typer.Option("--env-file", help="Optional .env file to load before the smoke test."),
+    ] = None,
+) -> None:
+    """Step 0 smoke test: confirm Media Cloud auth + a historical query work."""
+    import datetime as dt
+
+    import mediacloud.api
+
+    load_dotenv(env_file) if env_file is not None else load_dotenv()
+    token = os.getenv("MEDIA_CLOUD_TOKEN")
+    if not token:
+        typer.echo("MEDIA_CLOUD_TOKEN is not set. Add it to .env (see .env.example).")
+        raise typer.Exit(code=1)
+
+    mc = mediacloud.api.SearchApi(token)
+    res = mc.story_count_over_time(
+        "earthquake", dt.date(2023, 2, 1), dt.date(2023, 3, 15), collection_ids=[34412234]
+    )
+    typer.echo(f"rows: {len(res)}; first: {res[:1]}")
+    if not res or not all(k in res[0] for k in ("date", "count", "ratio")):
+        typer.echo("SMOKE TEST FAILED: empty or malformed response.")
+        raise typer.Exit(code=1)
+    typer.echo("SMOKE TEST PASSED: Media Cloud auth + historical query OK.")
+
+
+@app.command("mediacloud-fetch")
+def mediacloud_fetch(
+    force: Annotated[
+        bool,
+        typer.Option("--force", help="Re-pull and overwrite cached series."),
+    ] = False,
+    env_file: Annotated[
+        Path | None,
+        typer.Option("--env-file", help="Optional .env file to load before fetching."),
+    ] = None,
+) -> None:
+    """Pull daily coverage (overall/western/nonwestern) for every crisis to cache."""
+    load_dotenv(env_file) if env_file is not None else load_dotenv()
+    from crisis_attention.halflife_config import load_collections, load_crises
+    from crisis_attention.mediacloud_fetch import fetch_all
+
+    crises = load_crises()
+    groups = load_collections()
+    summary = fetch_all(crises, groups, force=force)
+    typer.echo(summary.to_string(index=False))
+    typer.echo(f"\nCached {len(summary)} crisis/scope series under data/raw/mediacloud/.")
+
+
+@app.command("halflife-analyze")
+def halflife_analyze(
+    env_file: Annotated[
+        Path | None,
+        typer.Option("--env-file", help="Optional .env file to load before analysis."),
+    ] = None,
+) -> None:
+    """Run decay + stats + regression + figures off the cache; write all outputs."""
+    load_dotenv(env_file) if env_file is not None else load_dotenv()
+    from crisis_attention.analyze import run_analysis
+    from crisis_attention.plots import make_all_figures
+
+    artifacts = run_analysis()
+    figures = make_all_figures(artifacts["master"])
+    for test in artifacts["tests"]:
+        typer.echo(f"{test.name}: stat={test.statistic:.2f} p={test.pvalue:.3f} "
+                   f"{test.effect_label}={test.effect_size:.2f}")
+    typer.echo(f"\nFigures: {', '.join(figures)}")
+    typer.echo("Tables -> outputs/tables/, summary -> outputs/RESULTS_SUMMARY.md")
 
 
 def build_summary(config: PipelineConfig) -> dict[str, Any]:

@@ -1,0 +1,3 @@
+name,statistic,pvalue,effect_size,effect_label,n,detail
+Mann-Whitney U (type),14.0,0.11689718760591972,0.5,rank-biserial r,15,"disaster median=2.7d (n=8), conflict median=13.8d (n=7)"
+Wilcoxon signed-rank (outlet group),48.0,0.4954339467055269,0.2,matched-pairs rank-biserial,15,"western median=3.0d, non-western median=4.1d, median paired diff (W-NW)=0.2d"
